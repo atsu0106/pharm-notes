@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Study Notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lock" class="lock">
+  <form id="lockForm" class="lockbox">
+    <h1>Study Notes</h1>
+    <p class="muted">パスワードを入力してください</p>
+    <input id="pw" type="password" autocomplete="current-password" autofocus>
+    <label class="remember"><input id="remember" type="checkbox" checked> この端末で記憶する</label>
+    <button type="submit">開く</button>
+    <p id="lockMsg" class="err"></p>
+  </form>
+</div>
+<header id="top" class="top" hidden>
+  <a href="#/" class="brand">薬理学 構造ノート</a>
+  <nav>
+    <a href="#/">ホーム</a><a href="#/plan">計画</a><a href="#/hub">横串</a><a href="#/quiz">過去問</a><a href="#/how">使い方</a>
+  </nav>
+</header>
+<main id="app" hidden></main>
+<script src="app.js"></script>
+</body>
+</html>
