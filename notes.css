@@ -1,0 +1,25 @@
+/* まとめノート */
+.nsec{margin:14px 0 22px}
+.nh{font-size:16px;margin:10px 0 8px;color:var(--ink,#1f2a44)}
+.nfig{overflow-x:auto;padding:10px 6px;background:var(--card,#fff);border:1px solid var(--line,#e4dfd2);border-radius:10px;margin:6px 0 10px}
+.nf{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
+.nb{border:1.5px solid var(--ink,#1f2a44);border-radius:8px;padding:4px 10px;text-align:center;background:var(--paper,#fbf8f1);max-width:100%;font-size:14px;line-height:1.4}
+.nb b{display:block;font-weight:700}
+.nb small{display:block;font-size:12px;color:var(--muted,#6b7285);margin-top:2px}
+.nb.adv{border-color:var(--red,#c8372d);color:var(--red,#c8372d)}
+.na{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;min-height:22px;font-size:12px;text-align:center;max-width:100%}
+.nl{font-weight:700;color:var(--muted,#6b7285);font-size:15px}
+.nt{color:var(--ink,#1f2a44)}
+.nd{color:var(--red,#c8372d);font-weight:700}
+.ns{display:flex;gap:8px;align-items:flex-start;justify-content:center;width:100%;border-top:2px solid var(--line,#ccc);padding-top:8px;margin-top:2px}
+.nr{flex:1 1 0;min-width:110px;display:flex;justify-content:center}
+.nterm{margin:6px 0}
+.nterm div{padding:5px 0;border-bottom:1px dashed var(--line,#e4dfd2)}
+.nterm dt{display:inline;color:var(--red,#c8372d);font-weight:700}
+.nterm dt::after{content:" … ";color:var(--muted,#6b7285);font-weight:400}
+.nterm dd{display:inline;margin:0}
+.ntab{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.ntab th,.ntab td{border:1px solid var(--line,#ccc);padding:5px 7px;vertical-align:top;text-align:left}
+.ntab th{background:var(--blue-soft,#eef2fc)}
+.ntab td.k{font-weight:700;color:var(--drug,#7a3fb8)}
+.nnote{font-size:14px;margin:4px 0}

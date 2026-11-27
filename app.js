@@ -93,7 +93,7 @@ function home() {
    ${idx >= 0 ? `<p>新しく：${D.plan[idx][2].map(planItem).join(' ／ ')}</p>` : '<p class="muted">計画表の期間外です。<a href="#/plan">計画</a>を見てください。</p>'}
    ${review.length ? `<p>白紙再現（1・3・7日前の単元）：${[...new Set(review)].map(planItem).join(' ／ ')}</p>` : ''}
    <p class="muted" style="margin-bottom:0">進め方は <a href="#/how">使い方</a>。1単元 ≒ 20〜25分。</p></div>
-  <div class="toolbar">${D.meta.pdf ? '<button class="btn" id="pdfBtn">手書き用PDFをダウンロード</button>' : ''}<a class="btn ghost" href="#/quiz?mode=wrong">間違えた問題だけ解く</a></div>
+  <div class="toolbar">${D.meta.notesPdf ? '<button class="btn" data-pdf="notes" data-name="pharmacology_matome_note.pdf">まとめノートPDF</button>' : ''}${D.meta.pdf ? '<button class="btn" data-pdf="study" data-name="pharmacology_structure_note.pdf">構造ノートPDF（白紙再現用）</button>' : ''}<a class="btn ghost" href="#/quiz?mode=wrong">間違えた問題だけ解く</a></div>
   ${weeks}
   <h2>年度別の過去問（通し）</h2><div class="toolbar">${Object.keys(D.examFiles).map(y => `<a class="btn ghost small" href="#/quiz?y=${y}">${y}年度</a>`).join('')}</div>`;
 }
@@ -105,7 +105,9 @@ function unitPage(id) {
   return `<p class="muted">${u.w}週目 ・ 過去問 ${u.freq}問（${u.years.join('・') || 'なし'}）</p>
   <h1>${esc(u.t)}</h1>
   <div class="core">${esc(u.core || '')}</div>
-  <h2>構造マップ</h2>
+  <div class="toolbar"><button class="btn small ghost" data-jump="notes">まとめノート</button><button class="btn small ghost" data-jump="map">構造マップ</button><a class="btn small ghost" href="#/quiz?u=${id}">過去問</a></div>
+  ${u.notes && u.notes.length ? `<h2 id="notes">まとめノート（講義を見なくても学べる）</h2>${window.renderNotes(u.notes)}` : ''}
+  <h2 id="map">構造マップ（白紙再現用）</h2>
   <div class="toolbar"><button class="btn small" id="blankBtn">白紙モード（タップで1つずつ表示）</button><span class="muted" style="font-size:13px">紫＝薬 ／ 赤＝副作用・注意 ／ 黒＝しくみ</span></div>
   <div id="chains">${chainsHTML(u.chains)}</div>
   <h2>マーク式で差がつく正誤ポイント</h2><ul class="points">${u.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
@@ -190,14 +192,15 @@ window.addEventListener('hashchange', route);
 document.addEventListener('click', async e => {
   const t = e.target;
   if (t.closest('.choice')) return answer(t.closest('.choice'));
+  if (t.dataset && t.dataset.jump) { document.getElementById(t.dataset.jump)?.scrollIntoView({ behavior: 'smooth' }); return; }
   if (t.id === 'blankBtn') { const c = $('#chains'); const on = c.classList.toggle('blank'); c.querySelectorAll('.node').forEach(n => n.classList.remove('show')); t.textContent = on ? '白紙モードを終了' : '白紙モード（タップで1つずつ表示）'; return; }
   if (t.closest('.blank .node')) { t.closest('.node').classList.toggle('show'); return; }
   const lab = t.closest('.terms label');
   if (lab) { const m = store.get('terms', {}); m[lab.dataset.key] = !m[lab.dataset.key]; store.set('terms', m); lab.classList.toggle('on'); return; }
   if (t.matches('.slides img, img.fig')) { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${t.src}">`; z.onclick = () => z.remove(); document.body.appendChild(z); return; }
-  if (t.id === 'pdfBtn') {
-    t.textContent = '準備中…';
-    try { const b = await fetchDec('d/study.bin'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([b], { type: 'application/pdf' })); a.download = 'pharmacology_study.pdf'; a.click(); t.textContent = '手書き用PDFをダウンロード'; }
+  if (t.dataset && t.dataset.pdf) {
+    const label = t.textContent; t.textContent = '準備中…';
+    try { const b = await fetchDec(`d/${t.dataset.pdf}.bin`); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([b], { type: 'application/pdf' })); a.download = t.dataset.name; a.click(); t.textContent = label; }
     catch { t.textContent = '読み込めませんでした'; }
   }
 });
