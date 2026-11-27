@@ -106,7 +106,7 @@ function unitPage(id) {
   <h1>${esc(u.t)}</h1>
   <div class="core">${esc(u.core || '')}</div>
   <div class="toolbar"><button class="btn small ghost" data-jump="notes">まとめノート</button><button class="btn small ghost" data-jump="map">構造マップ</button><a class="btn small ghost" href="#/quiz?u=${id}">過去問</a></div>
-  ${u.notes && u.notes.length ? `<h2 id="notes">まとめノート（講義を見なくても学べる）</h2>${window.renderNotes(u.notes)}` : ''}
+  ${u.notes && (u.notes.length || u.notes.themes) ? `<h2 id="notes">まとめノート（講義を見なくても学べる）</h2>${window.renderNotes(u.notes)}` : ''}
   <h2 id="map">構造マップ（白紙再現用）</h2>
   <div class="toolbar"><button class="btn small" id="blankBtn">白紙モード（タップで1つずつ表示）</button><span class="muted" style="font-size:13px">紫＝薬 ／ 赤＝副作用・注意 ／ 黒＝しくみ</span></div>
   <div id="chains">${chainsHTML(u.chains)}</div>
